@@ -1,0 +1,24 @@
+# Local database, live exports and locally compiled OCR helper
+公告数据/
+demo/live.html
+LocalOcr.exe
+*.sqlite*
+*.db
+*.tmp
+*.log
+*.pdf
+研迹-*.json
+研迹-*.csv
+
+# Local environments and editor settings
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
