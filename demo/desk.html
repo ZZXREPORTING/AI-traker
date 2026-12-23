@@ -365,5 +365,6 @@ $('export').onclick = () => {
   }
   download('研迹-个人核查表.csv', '\uFEFF' + lines.map(row => row.map(t => '"' + String(t).replace(/^\s*[=+@-]/, "'$&").replaceAll('"', '""') + '"').join(',')).join('\r\n'), 'text/csv')
 };
-openView('desk')
+const requestedCode = location.hash.match(/^#company\/(\d{6})$/)?.[1]
+openView('desk', by[requestedCode] ? requestedCode : undefined)
 </script></html>

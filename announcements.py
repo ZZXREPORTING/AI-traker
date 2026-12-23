@@ -524,6 +524,29 @@ def rescreen(db):
             )
 
 
+def report_evidence():
+    """Extract a page-checked quotation from each available offline report."""
+    desk = ROOT / "demo/desk.html"
+    if not desk.is_file():
+        return {}
+    payload = desk.read_text("utf8").split("/* DESK_DATA */", 1)[1].lstrip()
+    records = json.JSONDecoder().raw_decode(payload)[0]["db"]
+    evidence = {}
+    for record in records:
+        answer = record.get("b") or record.get("a")
+        if not answer or not answer.get("i"):
+            continue
+        page, paragraph = record["segs"][answer["i"] - 1]
+        if answer["q"] in paragraph:
+            evidence[record["c"]] = dict(
+                page=page,
+                quote=answer["q"],
+                url=record["url"],
+                period="2026 年半年报" if record["h"] else "2025 年报",
+            )
+    return evidence
+
+
 def render(db):
     roster = market_list()
     markets = {
@@ -557,6 +580,8 @@ def render(db):
         hs=list(hs),
         zz=list(zz),
         markets=markets,
+        names={code: name for group in roster["groups"].values() for code, name in group.items()},
+        reports=report_evidence(),
         marketNames=MARKETS,
         asof=roster["asof"],
     )
