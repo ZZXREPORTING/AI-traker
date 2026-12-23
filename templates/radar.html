@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研迹 · 公告雷达</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172d40;font:15px/1.65 "Microsoft YaHei",sans-serif}
+main,nav{max-width:1170px;padding:0 26px;margin:auto}header{background:#102d40;color:white}nav,.row,.tools,.pages{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{height:68px}nav b{font-size:22px;letter-spacing:2px}nav span{color:#7ae4c4;font:bold 12px Arial}nav a{color:#d0e5ec}
+a{text-decoration:none;color:#066d69}a:hover{text-decoration:underline}h1{font-size:29px;letter-spacing:1px;margin:0}p{margin:6px 0}small,.sub,footer{font-size:13px;color:#587080}
+.top{margin:28px 0 18px}#status{color:#136f62;font-weight:600}#warn{color:#a04416}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.metrics div,article{background:white;border:1px solid #dce5eb;border-radius:12px}
+.metrics div{padding:15px 22px}.metrics strong{font:600 30px/1.4 Arial;display:block;font-variant-numeric:tabular-nums}.metrics div:first-child{background:#133b4c;color:#fff}.metrics div:first-child small{color:#c6e5e4}
+.tools{margin:24px 0 12px;justify-content:flex-start}select,input,button{background:white;color:#254455;border:1px solid #cddbe2;border-radius:7px;font:inherit;padding:8px 12px}
+input{flex:1;min-width:220px}button,select{cursor:pointer}button:hover{border-color:#158473}button:disabled{opacity:.42;cursor:default}
+article{margin:12px 0;padding:18px 22px}article b{font-size:17px}article p{font-size:15px;font-weight:600}article a{font-size:14px}
+.tag{font-size:13px;padding:4px 10px;border-radius:6px;background:#eef2f6;color:#4a6271}.c0{color:#056b56;background:#d5f4e9}.c1{background:#fff1da;color:#90511b}.c2{color:#694391;background:#f0eafa}.c3{background:#e7efff;color:#305b91}
+section{background:#f4f8fa;border-left:3px solid #96c2bc;padding:10px 14px;margin:10px 0 0;overflow-wrap:anywhere}section a{margin-right:12px;font-weight:600}summary{cursor:pointer;color:#26736b;margin-top:9px;font-size:14px}footer{margin:26px 0 40px;border-top:1px solid #d6e0e6;padding-top:16px}.pages{justify-content:center}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr);gap:8px}main,nav{padding:0 12px}article{padding:14px}nav span{display:none}.metrics div{padding:12px}h1{font-size:23px}select{max-width:100%}}
+</style>
+<header><nav><b>研迹 <span>AI TRACKER</span></b><a href="desk.html">沪深 300 定期报告 ↗</a></nav></header>
+<main><div class="row top"><div><h1>全 A 股 · 公告雷达</h1><div id="universe" class="sub"></div></div><div><div id="status"></div><div id="period" class="sub"></div></div></div>
+<div id="warn"></div><div class="metrics" id="metrics"></div>
+<div class="tools"><select id="basket" aria-label="指数范围"><option value="both">全 A 股</option><option value="sh">沪市</option><option value="sz">深市</option><option value="bj">北交所</option><option value="hs">沪深 300</option><option value="zz">中证 1000</option></select><select id="filter" aria-label="筛选类型"></select><select id="day" aria-label="公告日期"></select><input type="search" id="query" placeholder="搜公司、代码、公告标题或摘录" aria-label="搜索"><button id="reset">重置</button></div>
+<div id="summary" class="sub"></div><div id="list"></div>
+<div class="pages"><button id="prev">上一页</button><span id="num"></span><button id="next">下一页</button></div>
+<footer>口径说明　首项为最新一轮完整扫描的市场所覆盖的公司数，其余三项随市场或指数切换。类别、日期及搜索仅筛选下方结果。按证券代码和公告编号去重，同一项目的多份披露分别计数。日期为巨潮公告日。每份最多展示 8 段，页码按 PDF 顺序。扫描识别可能有误，部分图表和混排页可能漏检。<br>
+经营线索表示 AI 与经营用语在同一短句附近出现，不能据此确认收入。含规划或限制词的片段另列，标题涉及基金、共同投资或对外投资的归入产业投资。其余提及可能来自经营范围、人员履历等。<br>
+股票池为扩容时的 A 股名单快照，范围包括上交所、深交所和北交所。指数筛选采用 <a href="../data/watchlist.json">沪深 300</a> 和 <a href="../data/csi1000.json">中证 1000</a> 的原成分股快照。__COVERAGE__<br>同步后重新打开或刷新本页即可查看。筛选不调用大模型，打开原文需联网。</footer></main>
+<script>
+const data = /* RADAR_DATA */ __DATA__,
+  {
+    run,
+    docs,
+    labels,
+    markets,
+    marketNames,
+    asof
+  } = data,
+  $ = id => document.getElementById(id)
+const esc = v => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+const ai = d => labels.includes(d.label),
+  ok = d => ['已解析', 'OCR已解析'].includes(d.state),
+  size = 10
+const hs = new Set(data.hs),
+  zz = new Set(data.zz),
+  total = Object.keys(markets).length
+const companies = rows => new Set(rows.map(d => d.code)).size
+$('universe').textContent = total.toLocaleString('en-US') + ' 家 · 名单 ' + asof + ' · 巨潮资讯 · 本地规则筛选'
+if (run) {
+  $('status').textContent = (run.finished ? '上次同步完成 ' : '同步未完成，开始于 ') + (run.finished || run.started).slice(0, 16).replace('T', ' ')
+  $('period').textContent = run.since + ' 至 ' + run.until + ' · 新增 ' + run.added + ' · 修订 ' + run.revised
+  $('warn').textContent = run.errors || (run.checked < run.universe ? '本次名单查询不完整，将在下次运行时补采。' : '')
+}
+
+function metrics(pool) {
+  const count = fn => pool.filter(fn).length
+  $('metrics').innerHTML = [
+    ['本轮已查公司 · 全部', (run?.checked || 0) + '/' + (run?.universe || total), '本轮返回 ' + (run?.found || 0) + ' 条'],
+    ['累计公告', pool.length, companies(pool) + ' 家有披露'],
+    ['已提取文本', count(ok), '含 OCR ' + count(d => d.state === 'OCR已解析') + ' 份 · 未完成 ' + count(d => !ok(d))],
+    ['AI 相关公告', count(ai), companies(pool.filter(ai)) + ' 家 · 经营线索 ' + count(d => d.label === labels[0]) + ' 份']
+  ].map(([name, n, s]) => '<div>' + name + '<strong>' + n + '</strong><small>' + s + '</small></div>').join('')
+}
+const types = ['全部 AI 相关', ...labels, '全部公告', '未命中', '未完成']
+for (const t of types) $('filter').add(new Option(t, t))
+$('day').add(new Option('全部日期', ''))
+for (const d of new Set(docs.map(x => x.day))) $('day').add(new Option(d, d))
+let page = 0
+
+function card(d) {
+  const link = (s, p = 1) => /^https:\/\/static\.cninfo\.com\.cn\/finalpage\/[\d-]+\/[\w.-]+$/.test(d.url) ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(d.url) + '#page=' + p + '">' + esc(s) + ' ↗</a>' : ''
+  const hit = ([l, p, q]) => '<section>' + link('P.' + p, p) + esc(q) + ' <small>〔' + esc(l) + '〕</small></section>'
+  return '<article><div class="row"><div><b>' + esc(d.name) + '</b>　<small>' + esc(d.code) + '　·　' + esc([marketNames[markets[d.code]], hs.has(d.code) ? '沪深 300' : zz.has(d.code) ? '中证 1000' : ''].filter(Boolean).join(' / ') || '历史记录') + '　·　' + esc(d.day) + '　·　' + esc(d.state) + '</small></div><span class="tag c' + labels.indexOf(d.label) + '">' + esc(d.label || d.state) + '</span></div><div class="row"><p>' + esc(d.title) + '</p>' + link('原文') + '</div>' + (d.error ? '<small>' + esc(d.error) + '</small>' : '') + (d.hits.length ? hit(d.hits[0]) : '') + (d.hits.length > 1 ? '<details><summary>另有 ' + (d.hits.length - 1) + ' 段摘录</summary>' + d.hits.slice(1).map(hit).join('') + '</details>' : '') + '</article>'
+}
+
+function show(n = 0) {
+  const f = $('filter').value,
+    q = $('query').value.trim().toLowerCase(),
+    day = $('day').value
+  const basket = $('basket').value
+  const pool = basket === 'both' ? docs : docs.filter(d => basket === 'hs' ? hs.has(d.code) : basket === 'zz' ? zz.has(d.code) : markets[d.code] === basket)
+  metrics(pool)
+  const rows = pool.filter(d => (f === types[0] ? ai(d) : f === '全部公告' ? true : f === '未完成' ? !ok(d) : d.label === f) && (!day || day === d.day) && [d.name, d.code, d.title, ...d.hits.map(h => h[2])].join(' ').toLowerCase().includes(q))
+  const pages = Math.max(1, Math.ceil(rows.length / size));
+  page = Math.max(0, Math.min(n, pages - 1))
+  $('summary').textContent = rows.length + ' 条公告 · ' + companies(rows) + ' 家公司　/　按公告日倒序　/　经营线索不等于已确认的 AI 收入'
+  $('list').innerHTML = rows.slice(page * size, (page + 1) * size).map(card).join('') || '<article>当前筛选下没有公告。</article>'
+  $('num').textContent = (page + 1) + ' / ' + pages;
+  $('prev').disabled = !page;
+  $('next').disabled = page + 1 === pages
+}
+for (const id of ['basket', 'filter', 'day', 'query']) $(id).oninput = () => show()
+$('reset').onclick = () => {
+  $('basket').selectedIndex = $('filter').selectedIndex = $('day').selectedIndex = 0;
+  $('query').value = '';
+  show()
+}
+for (const id of ['prev', 'next']) $(id).onclick = () => {
+  show(page + (id === 'next' ? 1 : -1));
+  $('filter').scrollIntoView({
+    block: 'center'
+  })
+}
+show()
+</script></html>

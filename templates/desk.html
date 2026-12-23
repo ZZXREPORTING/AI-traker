@@ -1,0 +1,369 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研迹 · AI 业务证据工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162f38;background:#f2f5f5;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;--teal:#087967;--line:#dce5e5}button,input,textarea,select{color:inherit;font:inherit}button{background:none;padding:0;cursor:pointer;border:0}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}button:disabled{opacity:.44;cursor:default}h1,h2,h3,p{margin:0}h1{font-size:23px}h2{font-size:17px}h3{font-size:14px}small,.meta{color:#637782;font-size:12px}.bar,.row,.flex,nav{display:flex;align-items:center;gap:12px}.row{justify-content:space-between}.flex{flex-wrap:wrap}header{background:#102e38;color:#fff}.bar,main{width:min(1512px,96%);margin:auto}.bar{height:64px;gap:48px}.brand{font-size:20px;font-weight:700;display:flex;gap:10px;align-items:center}.brand span{font-size:11px;letter-spacing:1px;color:#a1d6cd}nav{height:100%;gap:24px}nav button{border-bottom:3px solid transparent;height:100%;padding:3px 3px 0;color:#bfd2d5}nav .active{color:white;border-color:#55e0b6;font-weight:bold}.version{margin-left:auto;color:#bbd1d5;font-size:13px}.version:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#54dcb2;margin-right:7px}.pagehead{margin:17px 0}.btn,select,input,textarea{background:white;border:1px solid #cedbde;border-radius:7px;padding:8px 11px;line-height:1.45}.btn:hover,select:hover{border-color:var(--teal)}.primary{background:var(--teal);color:white;border-color:var(--teal);font-weight:600}.btn{white-space:nowrap;font-size:13px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #25c29c}.layout{display:grid;grid-template-columns:245px minmax(0,1fr) minmax(295px,27%);gap:14px;align-items:start}.panel{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}.head{padding:16px;border-bottom:1px solid var(--line)}.pad{padding:18px}.search{width:100%;margin:9px 0;font-size:13px}.flt{width:100%;font-size:13px}.list{height:calc(100vh - 323px);min-height:440px;overflow:auto}.item{display:block;text-align:left;width:100%;border-bottom:1px solid #edf1f2;padding:13px 15px;border-left:4px solid transparent}.item:hover{background:#f3f9f8}.item.sel{border-left-color:#098a75;background:#e4f5ef}.num{font-family:Consolas,monospace;font-weight:500;font-size:12px;letter-spacing:.35px;color:#5b747e}.item .row{gap:4px}.pill{background:#ecf1f4;color:#4e6874;display:inline-block;font-size:12px;padding:2px 7px;border-radius:4px;white-space:nowrap}.warn{color:#9b5419;background:#fff0d9}.ok{color:#087562;background:#e0f5ee}.ink{color:#345196;background:#e9efff}.case{padding:17px 20px}.case .row{margin-bottom:4px}.case h2{font-size:21px}.case h2 small{font-size:13px;margin-left:6px}.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 12px}.model{border:1px solid var(--line);border-radius:9px;background:#f8fafa;padding:13px;display:flex;flex-direction:column;text-align:left;gap:9px}.model:hover,.model.on{border-color:#219689;background:#f1fbf8}.model .row{width:100%}.model p{line-height:1.7;font-size:13px}.model small{margin-top:auto}.call{font-size:13px;border-left:3px solid #ce8e30;padding:9px 12px;color:#734913;background:#fff8eb;margin:12px 0}.info{border-color:#138471;color:#16675c;background:#f0f9f6}.slice{padding:18px 20px;border-top:1px solid var(--line)}.slice p{line-height:1.9;font-family:Georgia,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-size:15px;margin-top:10px}.slice a{white-space:nowrap}mark{background:#ffe6a6;color:#553910;padding:2px 0}.selbar{display:flex;gap:10px;align-items:center;padding:12px 20px;background:#f7f9fa;border-top:1px solid var(--line)}.selbar input{min-width:0;flex:1;font-size:13px}.selbar button{color:#177668;font-size:12px}.more{width:100%;text-align:left}.more summary,summary{cursor:pointer;color:var(--teal);font-weight:600}.lab{padding:17px}.lab label{display:block;margin:13px 0 5px;color:#4c666f;font-size:13px}.lab select,textarea{width:100%;font-size:13px}.lab textarea{resize:vertical;min-height:84px}.wide{width:100%;margin-top:12px}.progress{height:5px;border-radius:6px;background:#eaf0f0;margin:12px 0}.progress i{display:block;background:#0b9a7c;height:100%;border-radius:6px}.labelguide{font-size:13px;border-top:1px solid var(--line);padding:14px 17px}.labelguide p{padding-top:7px;color:#465f69}.labelguide b{color:#173c43}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric{padding:17px}.metric strong{font-size:27px;display:block;font-variant-numeric:tabular-nums}.summary{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.pad p{margin-top:10px}.barrow{display:grid;grid-template-columns:1fr 3fr 44px;gap:10px;margin:11px 0;align-items:center}.barrow i{display:block;height:10px;border-radius:2px;background:#15957d}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{font-size:13px;padding:10px 12px;border-bottom:1px solid #e6edef}th{white-space:nowrap;color:#526b74;background:#f8fafa}.link{color:var(--teal);font-weight:bold}.empty{text-align:center;padding:38px 12px;color:#5e777e}footer{padding:18px 0 26px;color:#617780;font-size:12px}#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#142c34;color:#fff;border-radius:9px;padding:12px 17px;box-shadow:0 4px 22px #102e3822}#warn{color:#a85718;font-size:13px}#file{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:220px minmax(0,1fr)}.layout>aside:last-child{grid-column:2}.version{display:none}.bar{gap:22px}}
+@media(max-width:730px){.layout,.summary{display:flex;flex-direction:column}.layout>*{width:100%}.list{height:150px;min-height:0}.metrics{grid-template-columns:1fr 1fr}.bar,.pagehead{flex-wrap:wrap;height:auto;padding:8px 0;gap:8px}.bar nav{gap:12px;height:37px;margin-left:auto;font-size:13px}.brand span{display:none}.evgrid{grid-template-columns:1fr}.model{gap:5px}.case,.slice{padding:14px}.row{flex-wrap:wrap}.item{padding:10px}.pagehead{margin:5px 0}.lab{padding:14px}.metric{padding:12px}.metric strong{font-size:23px}}
+</style>
+<header><div class="bar"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M3 24V13H9V24M12 24V5H18V24M21 24V10H27V24" fill="#64e1bd"/><path d="M2 27H28" stroke="white" stroke-width="2"/></svg>研迹 <span>AI TRACKER</span></div><nav><button data-view="desk">证据核查</button><button data-view="eval">独立判读</button><button data-view="report">质量报告</button></nav><div class="version"><a href="radar.html" style="color:#7ae4c4;margin-right:18px">公告雷达 ↗</a>沪深 300　/　2026.12.18 名单快照</div></div></header>
+<main><div class="row pagehead"><div><h1 id="title"></h1><div class="meta" id="desc"></div></div><div class="flex"><button class="btn" id="restore">导入记录</button><input id="file" type="file" accept=".json"><button class="btn" id="backup">备份记录</button><button class="btn primary" id="export">导出核查表 ↓</button></div></div><div id="app"></div>
+<footer>数据来自中证指数成分表与巨潮资讯公开定期报告。297 份 2025 年报，3 份 2026 半年报。模型输出为历史记录，网页离线运行，打开 PDF 需联网。请定期备份本浏览器中的标注。</footer></main><div id="notice" hidden role="status"></div>
+<script>
+const {
+  db,
+  stat,
+  sample
+} = /* DESK_DATA */ /*PAYLOAD*/;
+const $ = k => document.getElementById(k),
+  app = $('app'),
+  by = Object.fromEntries(db.map(d => [d.c, d]));
+const levels = [
+  ['5', '量化收入', '明确量化 AI 相关业务收入、占比或增速，注明范围。'],
+  ['4', '订单交付', '有外销订单、合同或交付，排除采购和意向。'],
+  ['3', '对外落地', '推出供外部使用的 AI 产品或服务。'],
+  ['2', '试点验证', '面向外部客户测试或验证。'],
+  ['1', '技术研发', '已在研发对外产品。'],
+  ['0', '关注规划', '仅表达自身意向。'],
+  ['I', '内部应用', '用于自身经营或服务，未证明对外出售。'],
+  ['U', '证据不足', '只见背景、术语或无法辨明业务主体。']
+];
+const label = Object.fromEntries(levels.map(([k, v]) => [k, v])),
+  audit = 'yanji-review-v1-20261218';
+const esc = v => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const tag = (t, css = '') => '<span class="pill ' + css + '">' + esc(t) + '</span>',
+  opt = (v, n, s) => '<option value="' + v + '" ' + (v === s ? 'selected' : '') + '>' + esc(n) + '</option>';
+const diff = d => d.a && d.a.s !== d.b.s,
+  rows = d => [d.a, d.b].filter(Boolean),
+  rel = d => rows(d).some(x => x.status !== 'exact'),
+  money = d => rows(d).some(x => x.s === '5');
+const paired = db.filter(d => d.a),
+  dis = db.filter(diff),
+  samp = sample.map(c => by[c]);
+let view = 'desk',
+  cur = '300418',
+  round = 'b',
+  query = '',
+  filter = '',
+  timer, storage = true,
+  dirty = false;
+let state = {
+  version: audit,
+  desk: {},
+  eval: {},
+  seen: {}
+};
+try {
+  let tmp = JSON.parse(localStorage.getItem(audit));
+  if (tmp?.version === audit) state = tmp
+} catch {
+  storage = false
+}
+const notify = s => {
+  clearTimeout(timer);
+  $('notice').textContent = s;
+  $('notice').hidden = false;
+  timer = setTimeout(() => $('notice').hidden = true, 2900)
+};
+
+function save() {
+  try {
+    localStorage.setItem(audit, JSON.stringify(state));
+    storage = true
+  } catch {
+    storage = false;
+    notify('本地存储不可用，请备份本次记录。')
+  }
+}
+
+function safeLeave() {
+  return !dirty || confirm('有尚未保存的标注，放弃这些修改吗？')
+}
+
+function status(d) {
+  return rel(d) ? '引用偏移' : !d.a ? '单轮检索' : diff(d) ? '两轮分歧' : '两轮一致'
+}
+
+function warnings(r) {
+  if (!r || r.s !== '5') return [];
+  let q = r.q,
+    w = [];
+  if (/(?:(?:[和及、]|(?<!公司)与)(?:AI|人工智能)|(?:AI|人工智能)[^，。：；]{1,12}[和及、])[^，。；]{0,20}(?:营收|收入)/i.test(q)) w.push('疑似合并口径。请确认并列业务能否拆分，合计数不能直接归给其中一项。');
+  if (/(?:收入|营收).{0,50}(?:原因|得益于|带动|受益于).{0,45}(?:AI|人工智能)/i.test(q)) w.push('增长归因。提及 AI 可能只是在解释整体业务增长，请核实收入所属产品。');
+  if (!/收入|营收|销售额/.test(q)) w.push('指标名称缺失。原句没有明确写出收入或销售额，请核对增长率指向的指标。');
+  if (/其中/.test(q) && ((q.match(/(?:亿元|万元)/g) || []).length >= 2)) w.push('总额与分项。含“其中”的多个金额可能存在包含关系，请勿重复相加。');
+  return w
+}
+const filters = [
+  ['', '全部公司', () => true],
+  ['diff', '两轮分歧', diff],
+  ['quote', '引用偏移', rel],
+  ['risk', '收入核查提示', d => rows(d).some(r => warnings(r).length)],
+  ['money', '模型判为量化收入', money],
+  ['both', '一致且涉及量化收入', d => d.a && !diff(d) && money(d)],
+  ['single', '单轮检索', d => !d.a],
+  ['done', '已核对', d => state.desk[d.c]],
+  ['todo', '尚未核对', d => !state.desk[d.c]]
+];
+
+function list() {
+  const blind = view === 'eval',
+    data = blind ? samp : db,
+    check = filters.find(r => r[0] === filter)[2];
+  return data.filter(d => (blind || check(d)) && (!query || d.c.includes(query) || d.n.toLowerCase().includes(query)))
+}
+
+function left() {
+  const l = list();
+  $('length').textContent = l.length + ' 家';
+  $('list').innerHTML = l.map(d => '<button class="item ' + (d.c === cur ? 'sel' : '') + '" data-code="' + d.c + '"><div class="row"><b>' + esc(d.n) + '</b><span class="num">' + d.c + '</span></div><div class="row">' + (view === 'eval' ? tag(state.seen[d.c] ? '曾看过回答' : '隐藏答案') : tag(status(d), rel(d) || diff(d) ? 'warn' : '')) + '<small>' + (state[view][d.c] ? '✓ 已保存' : d.h ? '2026 半年报' : '2025 年报') + '</small></div></button>').join('') || '<div class="empty">无匹配公司</div>';
+  $('list').querySelector('.sel')?.scrollIntoView({
+    block: 'nearest'
+  })
+}
+
+function openView(v, c) {
+  $('notice').hidden = true;
+  view = v;
+  filter = '';
+  query = '';
+  dirty = false;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  const blind = v === 'eval';
+  $('title').textContent = blind ? '隐藏答案，独立判读' : v === 'desk' ? 'AI 业务证据核查' : '判读质量报告';
+  $('desc').textContent = blind ? '固定抽样 50 家 · 先读候选原文，再选择分类。已看过模型答案的公司单独标记。' : v === 'desk' ? '对照两轮判断，核实引文与收入口径，记录自己的结论。' : '将引文定位、模型分歧和个人标注分开统计。';
+  if (v === 'report') {
+    report();
+    return
+  }
+  cur = c || (blind ? (samp.find(d => !state.eval[d.c]) || samp[0]).c : '300418');
+  app.innerHTML = '<div class="layout"><aside class="panel"><div class="head"><div class="row"><b>' + (blind ? '固定样本' : '公司列表') + '</b><small id="length"></small></div><input class="search" type="search" placeholder="股票代码或简称" id="search" aria-label="搜索公司">' + (blind ? '<small>种子 20261218 · 不显示预测类别</small>' : '<select class="flt" id="filter" aria-label="筛选公司">' + filters.map(([k, n, f]) => opt(k, n + '  ·  ' + db.filter(f).length)).join('') + '</select>') + '</div><div class="list" id="list"></div></aside><section id="detail" class="panel"></section><aside class="panel" id="lab"></aside></div>';
+  $('search').oninput = e => {
+    if (!safeLeave()) {
+      e.target.value = query;
+      return
+    }
+    query = e.target.value.trim().toLowerCase();
+    choose(list()[0]?.c)
+  };
+  if (!blind) $('filter').onchange = e => {
+    if (!safeLeave()) {
+      e.target.value = filter;
+      return
+    }
+    filter = e.target.value;
+    choose(list()[0]?.c)
+  };
+  choose(cur)
+}
+
+function choose(c) {
+  dirty = false;
+  cur = c;
+  round = 'b';
+  left();
+  if (!cur) {
+    $('detail').innerHTML = '<div class="empty">尝试其他筛选条件或清空搜索词。</div>';
+    $('lab').innerHTML = '';
+    return
+  }
+  if (view === 'desk' && sample.includes(c) && !state.eval[c]) {
+    state.seen[c] = true;
+    save()
+  }
+  detail();
+  lab()
+}
+
+function model(d, k) {
+  const r = d[k];
+  if (!r) return '<div class="model">主词表未命中，未执行首轮。</div>';
+  return '<button class="model ' + (round === k ? 'on' : '') + '" data-round="' + k + '"><div class="row"><b>' + (k === 'a' ? '首轮' : '复核轮') + '</b>' + tag(label[r.s], round === k ? 'ok' : '') + '</div><p>' + esc(r.t) + '</p><small>' + (r.i ? '已定位 · PDF 第 ' + d.segs[r.i - 1][0] + ' 页' : '需手动查找') + '　' + (round === k ? '正在查看' : '切换证据 ↗') + '</small></button>'
+}
+
+function detail() {
+  const d = by[cur],
+    blind = view === 'eval',
+    r = d[round];
+  let html = '<div class="case"><div class="row"><h2>' + esc(d.n) + '<small class="num">' + d.c + '</small></h2><a target="_blank" rel="noopener noreferrer" href="' + d.url + '">打开报告 ↗</a></div><small>' + (d.h ? '2026 半年报' : '2025 年报') + '　/　披露日期 ' + d.url.split('/')[4] + '　/　' + d.segs.length + ' 段候选原文</small>';
+  if (blind) html += '<div class="call info">在未看到模型判断的情况下选择一项。没有足够证据时可选“证据不足”。本页不展示模型选段顺序。</div>';
+  else {
+    html += '<div class="evgrid">' + model(d, 'a') + model(d, 'b') + '</div>';
+    if (r.status === 'relocated') html += '<div class="call">引文已重新定位。模型首选 #' + r.ids[0] + '（第 ' + d.segs[r.ids[0] - 1][0] + ' 页），逐字匹配到 #' + r.i + '（第 ' + d.segs[r.i - 1][0] + ' 页）。保留原始回答。</div>';
+    else if (!r.i) html += '<div class="call">未找到唯一对应原文，需回查 PDF。</div>';
+    else html += '<div class="call info">✓ 已核对第 ' + d.segs[r.i - 1][0] + ' 页引文。逐字匹配只验证出处。</div>';
+    for (const w of warnings(r)) html += '<div class="call"><b>收入核查提示　</b>' + w + '</div>'
+  }
+  $('detail').innerHTML = html + '</div><div class="selbar"><input id="term" placeholder="在候选段落内查找，如 收入" aria-label="筛选段落"><button id="allseg">' + (blind ? '重置段落' : '显示全部') + '</button></div><div id="evidence"></div>';
+  $('term').oninput = () => evidence(true);
+  $('allseg').onclick = () => {
+    $('term').value = '';
+    evidence(true)
+  };
+  evidence(blind)
+}
+
+function evidence(all) {
+  let d = by[cur],
+    blind = view === 'eval',
+    r = d[round],
+    term = $('term').value.trim().toLowerCase();
+  let ids = all ? d.segs.map((s, i) => i + 1).sort((a, b) => d.segs[a - 1][0] - d.segs[b - 1][0]) : [...new Set([r.i, ...r.ids].filter(Boolean))];
+  $('evidence').innerHTML = ids.filter(i => d.segs[i - 1][1].toLowerCase().includes(term)).map(i => {
+    const [pg, t] = d.segs[i - 1];
+    let text = esc(t);
+    if (!blind && r.i === i) text = text.replace(esc(r.q), q => '<mark>' + q + '</mark>');
+    return '<div class="slice"><div class="row"><div><b>片段 #' + i + '</b>　' + (!blind && r.i === i ? tag('引文所在段', 'ok') : '') + '</div><a href="' + d.url + '#page=' + pg + '" target="_blank" rel="noopener noreferrer">PDF 第 ' + pg + ' 页 ↗</a></div><p>' + text + '</p><button class="link" data-use="' + i + '">引用这段原文</button></div>'
+  }).join('') || '<div class="empty">没有匹配片段，可打开报告核实。</div>'
+}
+
+function lab() {
+  const d = by[cur],
+    blind = view === 'eval',
+    old = state[view][cur],
+    n = Object.keys(state[view]).length,
+    total = blind ? 50 : 300;
+  $('lab').innerHTML = '<div class="lab"><div class="row"><h2>我的判读</h2><small>' + n + ' / ' + total + ' 家</small></div><div class="progress"><i style="width:' + 100 * n / total + '%"></i></div><small>' + (old ? (blind ? '首次答案已锁定，避免看过模型回答后修改。' : '已保存，可重新编辑。') : blind ? '标注完成后到质量报告查看结果。' : '选择支持你判断的证据，并说明理由。') + '</small><label for="cat">业务分类</label><select id="cat">' + opt('', '请选择分类') + levels.map(([s, t]) => opt(s, t, old?.s)).join('') + '</select><label for="ref">支持段落</label><select id="ref">' + opt('', '选择段落或点击原文下方按钮') + d.segs.map(([p], i) => opt(String(i + 1), '#' + (i + 1) + '　PDF 第 ' + p + ' 页', String(old?.i))).join('') + '</select><label for="reason">判断依据</label><textarea id="reason" placeholder="数字对应哪项业务？哪些说法缺乏证据？" maxlength="600">' + esc(old?.reason) + '</textarea><div id="warn"></div><button class="btn primary wide" id="submit">保存并查看下一家</button><button class="btn wide" id="skip">暂时跳过</button></div><details open class="labelguide"><summary>查看分类标准</summary>' + levels.map(([s, l, t]) => '<p><b>' + l + '</b>　' + t + '</p>').join('') + '</details>';
+  if (blind && old) {
+    for (let k of ['cat', 'ref', 'reason', 'submit']) $(k).disabled = true;
+    $('submit').textContent = '已保存首次判读'
+  }
+  for (let k of ['cat', 'ref', 'reason']) $(k).oninput = () => dirty = true;
+  $('skip').onclick = () => {
+    if (safeLeave()) next()
+  };
+  $('submit').onclick = () => {
+    let s = $('cat').value,
+      i = +$('ref').value,
+      reason = $('reason').value.trim();
+    if (!s || !i || !reason) {
+      $('warn').textContent = '请填写分类、支持段落和判断依据。';
+      return
+    }
+    state[view][cur] = {
+      s,
+      i,
+      reason,
+      at: new Date().toISOString()
+    };
+    dirty = false;
+    if (!blind && sample.includes(cur) && !state.eval[cur]) state.seen[cur] = true;
+    save();
+    if (storage) notify('已保存 ' + d.n + ' 的判读');
+    if (!blind) {
+      $('filter').innerHTML = filters.map(([k, n, f]) => opt(k, n + '  ·  ' + db.filter(f).length, filter)).join('')
+    }
+    next()
+  }
+}
+
+function next() {
+  const l = list(),
+    i = l.findIndex(d => d.c === cur),
+    order = [...l.slice(i + 1), ...l.slice(0, i + 1)];
+  choose((order.find(d => !state[view][d.c]) || order[0])?.c)
+}
+
+function metric(t, v, m) {
+  return '<div class="panel metric"><small>' + t + '</small><strong>' + v + '</strong><small>' + m + '</small></div>'
+}
+
+function report() {
+  const n = Object.keys(state.eval).length,
+    blind = samp.filter(d => state.eval[d.c] && !state.seen[d.c]),
+    p = x => (100 * x).toFixed(2) + '%';
+  const score = k => {
+    let labels = levels.map(l => l[0]).filter(s => blind.some(d => d.a.s === s || d.b.s === s || state.eval[d.c].s === s)),
+      count = f => blind.filter(f).length;
+    const acc = count(d => d[k].s === state.eval[d.c].s) / blind.length;
+    const f1 = labels.reduce((v, s) => v + 2 * count(d => d[k].s === s && state.eval[d.c].s === s) / (count(d => d[k].s === s) + count(d => state.eval[d.c].s === s)), 0) / labels.length;
+    return '一致率 ' + p(acc) + '　宏平均 F1 ' + f1.toFixed(3)
+  };
+  const quoteRows = db.flatMap(d => rows(d).filter(r => r.status !== 'exact').map(r => '<tr><td><button class="link" data-open="' + d.c + '">' + esc(d.n) + ' ↗</button></td><td>' + (r === d.b ? '复核轮' : '首轮') + '</td><td>#' + r.ids[0] + ' · 第 ' + d.segs[r.ids[0] - 1][0] + ' 页</td><td>' + (r.i ? '#' + r.i + ' · 第 ' + d.segs[r.i - 1][0] + ' 页' : '待核对') + '</td><td>' + esc(r.q) + '</td></tr>')).join('');
+  const shifts = {};
+  dis.forEach(d => {
+    let k = label[d.a.s] + ' → ' + label[d.b.s];
+    shifts[k] = (shifts[k] || 0) + 1
+  });
+  app.innerHTML = '<div class="metrics">' + metric('覆盖公司', db.length + ' 家', stat.pages.toLocaleString() + ' 页公开报告') + metric('模型原答', stat.answers + ' 条', stat.segs.toLocaleString() + ' 段候选文本') + metric('两轮分类一致率', p(1 - dis.length / paired.length), paired.length + ' 家配对 · ' + dis.length + ' 家分歧') + metric('首次引用定位命中', stat.exact + ' / ' + stat.answers, '另有 ' + stat.relocated + ' 条可唯一重定位') + '</div><div class="summary"><div class="panel pad"><h2>分歧集中在哪些类别？</h2>' + Object.entries(shifts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => '<div class="barrow" style="grid-template-columns:1.3fr 1fr 35px"><span>' + k + '</span><i style="width:' + 100 * n / Math.max(...Object.values(shifts)) + '%"></i><b>' + n + '</b></div>').join('') + '<small>首轮内部应用按类型归一。单轮样本不进入比较。两轮均为同一模型，一致不代表正确。</small></div><div class="panel pad"><h2>个人标注评测　' + n + ' / 50</h2><div class="progress"><i style="width:' + 2 * n + '%"></i></div><p>从 283 家配对公司中固定随机抽取 50 家，隐藏两轮答案，选段按 PDF 页码排列。首次标注前在本工具查看过回答的样本会剔除。</p><p>当前可用 ' + blind.length + ' 家，已标注但曾看过回答 ' + (n - blind.length) + ' 家。</p>' + (n === 50 && blind.length ? '<p>首轮　' + score('a') + '</p><p>复核　' + score('b') + '</p><small>以个人标签为参照。按两轮预测和标注的共同类别集合计算宏平均 F1。仅供探索，非独立专家真值。</small>' : '<p>完成 50 家后对有效样本计算与个人判读的一致率和宏平均 F1。</p>') + '<button class="btn primary wide" data-view="eval">进入独立判读</button></div></div><div class="panel"><div class="pad"><h2>引文逐字核验</h2><p>先在模型首选段查找完整引文。当且仅当其他候选中存在唯一匹配时，标出真实位置。相同页码也可能指向不同段落。仅检查文字对应关系，不检查语义对错。</p></div><div class="table"><table><tr><th>公司</th><th>轮次</th><th>首选位置</th><th>匹配位置</th><th>原始引文</th></tr>' + quoteRows + '</table></div></div>'
+}
+document.addEventListener('click', e => {
+  let el = e.target.closest('button');
+  if (!el) return;
+  let a = el.dataset;
+  if (a.view && safeLeave()) openView(a.view);
+  else if (a.code && safeLeave()) choose(a.code);
+  else if (a.open) openView('desk', a.open);
+  else if (a.round) {
+    round = a.round;
+    detail()
+  } else if (a.use) {
+    if ($('ref').disabled) return notify('首次判读已锁定');
+    $('ref').value = a.use;
+    dirty = true;
+    $('reason').focus()
+  }
+});
+window.onbeforeunload = e => {
+  if (dirty) {
+    e.preventDefault();
+    e.returnValue = ''
+  }
+};
+
+function download(name, text, type) {
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {
+    type
+  }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000)
+}
+$('backup').onclick = () => download('研迹-标注备份.json', JSON.stringify(state, null, 2), 'application/json');
+$('restore').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  let file = e.target.files[0];
+  e.target.value = '';
+  if (!file || !safeLeave()) return;
+  try {
+    let x = JSON.parse(await file.text());
+    if (x.version !== audit) throw Error();
+    let next = JSON.parse(JSON.stringify(state));
+    for (let k of ['desk', 'eval'])
+      for (let [c, r] of Object.entries(x[k])) {
+        if (!/^\d{6}$/.test(c) || !by[c] || k === 'eval' && !sample.includes(c) || !levels.some(([s]) => s === r.s) || !Number.isInteger(r.i) || !by[c].segs[r.i - 1] || typeof r.reason !== 'string' || !r.reason.trim() || r.reason.length > 600 || !Number.isFinite(Date.parse(r.at))) throw Error();
+        if (!next[k][c]) next[k][c] = {
+          s: r.s,
+          i: r.i,
+          reason: r.reason,
+          at: new Date(r.at).toISOString()
+        }
+      }
+    for (let c of Object.keys(x.seen))
+      if (sample.includes(c)) next.seen[c] = true;
+    state = next;
+    save();
+    openView(view);
+    if (storage) notify('已补入缺失记录，已有标注保持不变。')
+  } catch {
+    notify('文件格式不匹配，未导入。')
+  }
+};
+$('export').onclick = () => {
+  const lines = [
+    ['公司代码', '公司', '表单', '人工分类', '依据', '引用段号', '报告页', '首轮', '复核轮', '首次判读前已查看', '原文', '保存时间']
+  ];
+  for (let mode of ['desk', 'eval'])
+    for (let [c, r] of Object.entries(state[mode])) {
+      const d = by[c],
+        reveal = mode === 'desk' || Object.keys(state.eval).length === 50;
+      lines.push([c, d.n, mode, label[r.s], r.reason, r.i, d.segs[r.i - 1][0], reveal ? label[d.a?.s] || '无' : '隐藏', reveal ? label[d.b.s] : '隐藏', mode === 'desk' ? '—' : state.seen[c] ? '是' : '否', d.url + '#page=' + d.segs[r.i - 1][0], r.at])
+    }
+  if (lines.length === 1) {
+    notify('还没有保存的判读，请先标注一家公司。');
+    return
+  }
+  download('研迹-个人核查表.csv', '\uFEFF' + lines.map(row => row.map(t => '"' + String(t).replace(/^\s*[=+@-]/, "'$&").replaceAll('"', '""') + '"').join(',')).join('\r\n'), 'text/csv')
+};
+openView('desk')
+</script></html>
